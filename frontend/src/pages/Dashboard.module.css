@@ -1,0 +1,205 @@
+/* src/pages/Dashboard.css */
+
+/* Tema Claro (por defecto) */
+.light {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-sidebar: #ffffff;
+  --text-primary: #343a40;
+  --text-secondary: #6c757d;
+  --border-color: #e3e6f0;
+  --card-bg: #ffffff;
+  --navbar-bg: #ffffff;
+}
+
+/* Tema Oscuro */
+.dark {
+  --bg-primary: #1a1d23;
+  --bg-secondary: #12151a;
+  --bg-sidebar: #1e2126;
+  --text-primary: #e9ecef;
+  --text-secondary: #adb5bd;
+  --border-color: #2d3036;
+  --card-bg: #24272d;
+  --navbar-bg: #1e2126;
+}
+
+/* Aplicar variables CSS a los componentes */
+.dark body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.dark .wrapper {
+  background-color: var(--bg-primary);
+}
+
+.dark .sidebar {
+  background-color: var(--bg-sidebar) !important;
+  color: var(--text-primary);
+}
+
+.dark .sidebar-brand {
+  color: var(--text-primary) !important;
+  border-bottom-color: var(--border-color) !important;
+}
+
+.dark .sidebar-brand i {
+  color: var(--text-primary) !important;
+}
+
+.dark .sidebar-header {
+  color: var(--text-secondary) !important;
+}
+
+.dark .sidebar-link {
+  color: var(--text-primary) !important;
+}
+
+.dark .sidebar-link:hover {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark .sidebar-link.active {
+  background-color: #4361ee !important;
+  color: white !important;
+}
+
+.dark .sidebar-link i {
+  color: var(--text-secondary) !important;
+}
+
+.dark .sidebar-link.active i {
+  color: white !important;
+}
+
+.dark .main {
+  background-color: var(--bg-primary) !important;
+}
+
+.dark .navbar-bg {
+  background-color: var(--navbar-bg) !important;
+  border-bottom-color: var(--border-color) !important;
+}
+
+.dark .navbar .nav-link {
+  color: var(--text-primary) !important;
+}
+
+.dark .navbar .nav-link:hover {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark .nav-icon {
+  color: var(--text-primary) !important;
+}
+
+.dark .nav-icon:hover {
+  background-color: var(--bg-secondary) !important;
+  color: #4361ee !important;
+}
+
+.dark .content {
+  background-color: var(--bg-primary) !important;
+}
+
+.dark .card {
+  background-color: var(--card-bg) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark .card-header {
+  background-color: var(--card-bg) !important;
+  border-bottom-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark .card-title {
+  color: var(--text-primary) !important;
+}
+
+.dark .text-muted {
+  color: var(--text-secondary) !important;
+}
+
+.dark .breadcrumb-item a {
+  color: var(--text-secondary) !important;
+}
+
+.dark .breadcrumb-item.active {
+  color: var(--text-primary) !important;
+}
+
+.dark .footer {
+  background-color: var(--navbar-bg) !important;
+  border-top-color: var(--border-color) !important;
+  color: var(--text-secondary) !important;
+}
+
+.dark .dropdown-menu {
+  background-color: var(--card-bg) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark .dropdown-item {
+  color: var(--text-primary) !important;
+}
+
+.dark .dropdown-item:hover {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark .list-group-item {
+  background-color: var(--card-bg) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark .border-top {
+  border-top-color: var(--border-color) !important;
+}
+
+/* Asegurar que los textos sean legibles en modo oscuro */
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+  color: var(--text-primary) !important;
+}
+
+.dark p {
+  color: var(--text-primary) !important;
+}
+
+/* Botones en modo oscuro */
+.dark .btn-outline-warning {
+  border-color: #ffc107;
+  color: #ffc107;
+}
+
+.dark .btn-outline-warning:hover {
+  background-color: #ffc107;
+  color: #1a1d23;
+}
+
+.dark .btn-outline-primary {
+  border-color: #4361ee;
+  color: #4361ee;
+}
+
+.dark .btn-outline-primary:hover {
+  background-color: #4361ee;
+  color: white;
+}
+
+/* Spinner en modo oscuro */
+.dark .spinner-border.text-primary {
+  color: #4361ee !important;
+}
+
+/* Ajustes para el empty state */
+.dark .empty-state i {
+  color: var(--text-secondary) !important;
+}

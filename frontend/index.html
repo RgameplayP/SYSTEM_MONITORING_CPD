@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sistema de Monitoreo CPD" />
+    <meta name="theme-color" content="#0f172a" />
+    
+    <!-- Pre-cargar estilos críticos -->
+    <style>
+      /* ESTILOS CRÍTICOS - Cargar inmediatamente */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      html, body {
+        width: 100%;
+        height: 100%;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        overflow-x: hidden;
+      }
+      
+      body {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+        color: #e2e8f0 !important;
+        min-height: 100vh;
+      }
+      
+      /* Loading styles */
+      #vite-loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease;
+      }
+      
+      .loading-spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(255,255,255,0.1);
+        border-top-color: #3b82f6;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 20px;
+      }
+      
+      .loading-text {
+        color: #94a3b8;
+        font-size: 14px;
+        text-align: center;
+      }
+      
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      
+      /* Fondo de fallback mientras carga Tailwind */
+      .bg-base-200 {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      }
+      
+      .text-base-content {
+        color: #e2e8f0;
+      }
+    </style>
+    
+    <title>Sistema CPD - Monitoreo en Tiempo Real</title>
+  </head>
+
+  <body class="bg-base-200 text-base-content">
+    <!-- Loading screen -->
+    <div id="vite-loading">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Iniciando sistema de monitoreo...</div>
+    </div>
+
+    <!-- Root de React -->
+    <div id="root"></div>
+    
+    <!-- Cargar React -->
+    <script type="module" src="/src/main.jsx"></script>
+    
+    <!-- Script para manejar el loading -->
+    <script>
+      // Configuración global
+      window.APP_CONFIG = {
+        env: 'development',
+        baseUrl: window.location.origin
+      }
+      
+      // Ocultar loading cuando todo esté listo
+      function hideLoading() {
+        const loading = document.getElementById('vite-loading')
+        if (loading) {
+          loading.style.opacity = '0'
+          setTimeout(() => {
+            loading.style.display = 'none'
+          }, 500)
+        }
+      }
+      
+      // Intentar ocultar después de 3 segundos máximo
+      setTimeout(hideLoading, 3000)
+      
+      // Ocultar cuando React esté listo
+      window.addEventListener('load', hideLoading)
+      document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(hideLoading, 1000)
+      })
+      
+      // Si hay error, mostrar mensaje
+      window.addEventListener('error', (event) => {
+        console.error('Error global:', event.error)
+        const loading = document.getElementById('vite-loading')
+        if (loading) {
+          loading.innerHTML = `
+            <div style="text-align: center; padding: 20px;">
+              <div style="color: #ef4444; font-size: 18px; margin-bottom: 10px;">
+                ⚠️ Error al cargar la aplicación
+              </div>
+              <div style="color: #94a3b8; font-size: 14px; margin-bottom: 20px;">
+                Recarga la página o intenta más tarde
+              </div>
+              <button onclick="window.location.reload()" style="
+                background: #3b82f6;
+                color: white;
+                border: none;
+                padding: 8px 16px;
+                border-radius: 6px;
+                cursor: pointer;
+              ">
+                Reintentar
+              </button>
+            </div>
+          `
+        }
+      })
+    </script>
+  </body>
+</html>

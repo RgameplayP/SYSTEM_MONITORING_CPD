@@ -1,0 +1,699 @@
+/* src/components/Admin.css */
+/* Fondo geométrico formal estilo Cisco */
+.admin-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  --s: 200px; /* control the size */
+  --c1: #1d1d1d;
+  --c2: #4e4f51;
+  --c3: #3c3c3c;
+
+  background: repeating-conic-gradient(
+        from 30deg,
+        #0000 0 120deg,
+        var(--c3) 0 180deg
+      )
+      calc(0.5 * var(--s)) calc(0.5 * var(--s) * 0.577),
+    repeating-conic-gradient(
+      from 30deg,
+      var(--c1) 0 60deg,
+      var(--c2) 0 120deg,
+      var(--c3) 0 180deg
+    );
+  background-size: var(--s) calc(var(--s) * 0.577);
+  z-index: -1;
+}
+
+/* Modo claro - Fondo más claro y discreto */
+[data-theme="light"] .admin-background {
+  --c1: #f8f9fa;
+  --c2: #e9ecef;
+  --c3: #dee2e6;
+}
+
+/* ELIMINAR CUALQUIER FONDO AZUL */
+.admin-container {
+  position: relative;
+  min-height: 100vh;
+  background: transparent !important;
+}
+
+.admin-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ELIMINAR GRADIENTES AZULES */
+body {
+  background: transparent !important;
+}
+
+.admin-layout {
+  background: transparent !important;
+}
+
+.main-content {
+  background: transparent !important;
+}
+
+/* Asegurar que no haya fondos azules en ningún elemento */
+.bg-base-200,
+.bg-base-100,
+.admin-topbar {
+  background: transparent !important;
+}
+
+/* Mejorar legibilidad en modo oscuro */
+[data-theme="dark"] .admin-container .bg-base-100 {
+  background-color: rgba(23, 23, 23, 0.95) !important;
+}
+
+[data-theme="dark"] .admin-container .bg-base-200 {
+  background-color: rgba(40, 40, 40, 0.90) !important;
+}
+
+[data-theme="dark"] .admin-container .border-base-300 {
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Mejorar legibilidad en modo claro */
+[data-theme="light"] .admin-container .bg-base-100 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+[data-theme="light"] .admin-container .bg-base-200 {
+  background-color: rgba(248, 249, 250, 0.90) !important;
+}
+
+[data-theme="light"] .admin-container .border-base-300 {
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Transiciones suaves para todos los elementos */
+.admin-content * {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Mejoras específicas para las tarjetas */
+.admin-content .bg-base-100 {
+  border-radius: 8px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(10px);
+}
+
+.admin-content .bg-base-100:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Estilos para los botones en el contexto del admin */
+.admin-content .btn {
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+}
+
+.admin-content .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Estilos para las alertas */
+.admin-content .alert {
+  border-radius: 6px;
+  border: 1px solid;
+  backdrop-filter: blur(10px);
+}
+
+[data-theme="dark"] .admin-content .alert {
+  background-color: rgba(30, 30, 30, 0.95) !important;
+}
+
+[data-theme="light"] .admin-content .alert {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Estilos para los badges de resumen */
+.admin-content .bg-primary,
+.admin-content .bg-secondary,
+.admin-content .bg-accent,
+.admin-content .bg-neutral {
+  border-radius: 6px;
+  transition: all 0.2s ease-in-out;
+}
+
+.admin-content .bg-primary:hover,
+.admin-content .bg-secondary:hover,
+.admin-content .bg-accent:hover,
+.admin-content .bg-neutral:hover {
+  transform: scale(1.05);
+}
+
+/* Mejoras de tipografía */
+.admin-content h1,
+.admin-content h2,
+.admin-content h3 {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.admin-content .text-base-content {
+  line-height: 1.5;
+}
+
+/* Efectos de hover para las tarjetas clickeables */
+.admin-content .cursor-pointer {
+  transition: all 0.3s ease-in-out;
+}
+
+.admin-content .cursor-pointer:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ========================================================================== */
+/* RESPONSIVE DESIGN - MEJORAS ESPECÍFICAS */
+/* ========================================================================== */
+
+/* Breakpoint para tablets grandes y desktop pequeños (1024px) */
+@media (max-width: 1024px) {
+  .admin-background {
+    --s: 150px;
+  }
+  
+  .admin-content .max-w-7xl {
+    max-width: 100%;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+/* Breakpoint para tablets (768px) */
+@media (max-width: 768px) {
+  .admin-background {
+    --s: 120px;
+  }
+  
+  .admin-content .max-w-7xl {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .admin-content .p-6 {
+    padding: 1rem;
+  }
+  
+  .admin-content .p-5 {
+    padding: 1.25rem;
+  }
+  
+  .admin-content .p-4 {
+    padding: 1rem;
+  }
+  
+  .admin-content .gap-6 {
+    gap: 1rem;
+  }
+  
+  .admin-content .text-2xl {
+    font-size: 1.5rem;
+  }
+  
+  .admin-content .text-xl {
+    font-size: 1.25rem;
+  }
+  
+  .admin-content .text-lg {
+    font-size: 1.125rem;
+  }
+  
+  /* Mejorar grids en tablets */
+  .admin-content .grid {
+    gap: 1rem;
+  }
+  
+  /* Ajustar flex containers */
+  .admin-content .flex-row {
+    flex-direction: column;
+  }
+  
+  .admin-content .justify-between {
+    justify-content: flex-start;
+  }
+  
+  /* Espaciado mejorado para móviles */
+  .admin-content .space-y-4 > * + * {
+    margin-top: 1rem;
+  }
+  
+  .admin-content .space-y-6 > * + * {
+    margin-top: 1.5rem;
+  }
+}
+
+/* Breakpoint para móviles grandes (640px) */
+@media (max-width: 640px) {
+  .admin-content .max-w-7xl {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  
+  .admin-content .p-6 {
+    padding: 0.75rem;
+  }
+  
+  .admin-content .p-5 {
+    padding: 1rem;
+  }
+  
+  .admin-content .p-4 {
+    padding: 0.75rem;
+  }
+  
+  .admin-content .gap-3 {
+    gap: 0.75rem;
+  }
+  
+  .admin-content .gap-4 {
+    gap: 1rem;
+  }
+  
+  .admin-content .text-2xl {
+    font-size: 1.375rem;
+  }
+  
+  .admin-content .text-xl {
+    font-size: 1.125rem;
+  }
+  
+  .admin-content .text-lg {
+    font-size: 1rem;
+  }
+  
+  /* Botones más compactos en móviles */
+  .admin-content .btn {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+  
+  .admin-content .btn-lg {
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+  }
+  
+  /* Grid de 2 columnas para estadísticas */
+  .admin-content .grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* Mejorar scroll en móviles */
+  .admin-content {
+    -webkit-overflow-scrolling: touch;
+    overflow-x: hidden;
+  }
+  
+  /* Ajustar altura máxima de contenedores scroll */
+  .admin-content .max-h-60 {
+    max-height: 12rem;
+  }
+  
+  /* Mejorar legibilidad de textos largos */
+  .admin-content .break-words {
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+}
+
+/* Breakpoint para móviles pequeños (480px) */
+@media (max-width: 480px) {
+  .admin-background {
+    --s: 100px;
+  }
+  
+  .admin-content .max-w-7xl {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  
+  .admin-content .p-6 {
+    padding: 0.5rem;
+  }
+  
+  .admin-content .p-5 {
+    padding: 0.75rem;
+  }
+  
+  .admin-content .p-4 {
+    padding: 0.5rem;
+  }
+  
+  .admin-content .gap-2 {
+    gap: 0.5rem;
+  }
+  
+  .admin-content .gap-3 {
+    gap: 0.5rem;
+  }
+  
+  .admin-content .text-2xl {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+  
+  .admin-content .text-xl {
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+  
+  .admin-content .text-lg {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  
+  .admin-content .text-base {
+    font-size: 0.875rem;
+  }
+  
+  .admin-content .text-sm {
+    font-size: 0.8125rem;
+  }
+  
+  .admin-content .text-xs {
+    font-size: 0.75rem;
+  }
+  
+  /* Grid de 1 columna para contenido muy pequeño */
+  .admin-content .grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Botones full width en móviles pequeños */
+  .admin-content .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  /* Ajustar flex containers para móviles muy pequeños */
+  .admin-content .flex-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  /* Reducir márgenes en móviles pequeños */
+  .admin-content .mb-6 {
+    margin-bottom: 1rem;
+  }
+  
+  .admin-content .mb-4 {
+    margin-bottom: 0.75rem;
+  }
+  
+  /* Ajustar padding interno de cards */
+  .admin-content .bg-base-100 {
+    padding: 0.75rem !important;
+  }
+  
+  /* Iconos más pequeños */
+  .admin-content .text-3xl {
+    font-size: 1.5rem;
+  }
+  
+  .admin-content .text-2xl {
+    font-size: 1.25rem;
+  }
+}
+
+/* Breakpoint para móviles extra pequeños (360px) */
+@media (max-width: 360px) {
+  .admin-background {
+    --s: 80px;
+  }
+  
+  .admin-content .max-w-7xl {
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+  }
+  
+  .admin-content .p-6 {
+    padding: 0.5rem;
+  }
+  
+  .admin-content .text-2xl {
+    font-size: 1.125rem;
+  }
+  
+  .admin-content .text-xl {
+    font-size: 1rem;
+  }
+  
+  .admin-content .text-lg {
+    font-size: 0.9375rem;
+  }
+  
+  /* Grid de 1 columna para todo */
+  .admin-content .grid {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Espaciado mínimo */
+  .admin-content .gap-2 {
+    gap: 0.25rem;
+  }
+  
+  .admin-content .space-y-2 > * + * {
+    margin-top: 0.5rem;
+  }
+  
+  /* Botones ultra compactos */
+  .admin-content .btn {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.75rem;
+    min-height: auto;
+  }
+  
+  /* Ocultar elementos no esenciales en móviles muy pequeños */
+  .admin-content .hidden-mobile {
+    display: none;
+  }
+}
+
+/* ========================================================================== */
+/* MEJORAS ESPECÍFICAS PARA COMPONENTES */
+/* ========================================================================== */
+
+/* Scroll suave mejorado */
+.admin-content {
+  scroll-behavior: smooth;
+}
+
+/* Loading states mejorados */
+.admin-content .loading {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Focus states para accesibilidad */
+.admin-content .btn:focus,
+.admin-content .cursor-pointer:focus {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Mejoras para el BB8ThemeToggle en el contexto del admin */
+.admin-content .bb8-toggle-container {
+  position: relative;
+  z-index: 10;
+}
+
+/* Asegurar que los textos sean legibles sobre el fondo */
+.admin-content .text-base-content {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .admin-content .text-base-content {
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.1);
+}
+
+/* Estilos para los iconos */
+.admin-content .text-2xl,
+.admin-content .text-3xl,
+.admin-content .text-4xl {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* Mejoras específicas para widgets */
+.admin-content .weather-widget {
+  min-height: 120px;
+}
+
+/* Ajustes para contenedores de gráficas */
+.admin-content .chart-container {
+  min-height: 200px;
+  position: relative;
+}
+
+/* ========================================================================== */
+/* UTILIDADES RESPONSIVE ADICIONALES */
+/* ========================================================================== */
+
+/* Ocultar/mostrar elementos según breakpoint */
+.admin-content .mobile-only {
+  display: none;
+}
+
+.admin-content .desktop-only {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .admin-content .mobile-only {
+    display: block;
+  }
+  
+  .admin-content .desktop-only {
+    display: none;
+  }
+}
+
+/* Text truncation mejorado */
+.admin-content .truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.admin-content .truncate-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Scrollbars personalizados para webkit */
+.admin-content ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.admin-content ::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+}
+
+.admin-content ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 3px;
+}
+
+.admin-content ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Print styles */
+@media print {
+  .admin-background {
+    display: none;
+  }
+  
+  .admin-content .bg-base-100,
+  .admin-content .bg-base-200 {
+    background-color: white !important;
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+  
+  .bb8-toggle-container,
+  .admin-content .btn {
+    display: none;
+  }
+  
+  .admin-content {
+    color: black !important;
+  }
+}
+
+/* ========================================================================== */
+/* ANIMACIONES Y TRANSICIONES MEJORADAS */
+/* ========================================================================== */
+
+/* Animación de entrada suave */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-content .bg-base-100 {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+/* Retrasos escalonados para animaciones */
+.admin-content .bg-base-100:nth-child(1) { animation-delay: 0.1s; }
+.admin-content .bg-base-100:nth-child(2) { animation-delay: 0.2s; }
+.admin-content .bg-base-100:nth-child(3) { animation-delay: 0.3s; }
+.admin-content .bg-base-100:nth-child(4) { animation-delay: 0.4s; }
+
+/* Mejoras de rendimiento para animaciones */
+.admin-content * {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000;
+}
+
+/* ========================================================================== */
+/* ESTADOS DE CARGA Y ERROR */
+/* ========================================================================== */
+
+/* Estados de loading */
+.admin-content .loading-state {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.admin-content .skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+[data-theme="dark"] .admin-content .skeleton {
+  background: linear-gradient(90deg, #2a2a2a 25%, #3a3a3a 50%, #2a2a2a 75%);
+  background-size: 200% 100%;
+}
+
+/* Estados de error */
+.admin-content .error-state {
+  border-color: #ef4444 !important;
+  background-color: rgba(239, 68, 68, 0.1) !important;
+}
+
+/* Estados de éxito */
+.admin-content .success-state {
+  border-color: #10b981 !important;
+  background-color: rgba(16, 185, 129, 0.1) !important;
+}

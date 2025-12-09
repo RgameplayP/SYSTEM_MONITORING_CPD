@@ -1,0 +1,391 @@
+/* === MODO OSCURO (por defecto) === */
+:root {
+  --bg-blur: rgba(0, 0, 0, 0.1);
+  --form-bg: rgba(15, 15, 15, 0.85);
+  --form-text: #ffffff;
+  --accent: #00ffd5;
+  --accent-glow: rgba(0, 255, 213, 0.3);
+  --button-light: linear-gradient(135deg, #00ffd5, #00cca3);
+  --button-dark: rgba(0, 255, 213, 0.05);
+}
+
+/* === MODO CLARO === */
+[data-theme="light"] {
+  --bg-blur: rgba(255, 255, 255, 0.8);
+  --form-bg: rgba(255, 255, 255, 0.85);
+  --form-text: #000000;
+  --accent: #00bfa5;
+  --accent-glow: rgba(0, 191, 165, 0.3);
+  --button-light: linear-gradient(135deg, #00bfa5, #00ffd5);
+  --button-dark: rgba(0, 191, 165, 0.08);
+}
+
+/* Fondo global - ELIMINADO COLOR AZUL */
+.app-container {
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  color: var(--form-text);
+  background: transparent !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Capa de desenfoque - ELIMINADO COLOR AZUL */
+.blur-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(5px) saturate(50%);
+  -webkit-backdrop-filter: blur(5px) saturate(50%);
+  background: transparent !important;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Contenedor del formulario */
+.form-container {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+/* Tarjeta principal */
+.form {
+  position: relative;
+  background: var(--form-bg);
+  border-radius: 25px;
+  padding: 3em 2em 2em 2em;
+  text-align: center;
+  box-shadow:
+    0 0 60px var(--accent-glow),
+    0 0 100px rgba(0, 255, 200, 0.1) inset;
+  border: 1px solid var(--accent-glow);
+  width: 450px;
+  transition: all 0.4s ease-in-out;
+  backdrop-filter: blur(10px);
+  color: var(--form-text);
+}
+
+.form:hover {
+  transform: scale(1.03);
+  box-shadow:
+    0 0 80px var(--accent-glow),
+    0 0 120px rgba(0, 255, 200, 0.15) inset;
+  border-color: var(--accent);
+}
+
+/* Fondo animado tipo neón - ELIMINADO COLOR AZUL */
+.glow-bg::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: transparent !important;
+  filter: blur(200px);
+  top: -100px;
+  left: -150px;
+  animation: glow 10s infinite alternate ease-in-out;
+  z-index: -1;
+}
+
+@keyframes glow {
+  0% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0.8;
+  }
+}
+
+/* Título */
+#heading {
+  font-size: 1.6em;
+  color: var(--accent);
+  font-weight: 600;
+  text-shadow:
+    0 0 15px var(--accent-glow),
+    0 0 30px var(--accent-glow);
+  margin-bottom: 1em;
+  letter-spacing: 0.5px;
+}
+
+/* Estado de conexión */
+.connection-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  background: var(--button-dark);
+  border-radius: 12px;
+  padding: 0.8rem;
+  border: 1px solid var(--accent-glow);
+  color: var(--form-text);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.status-indicator.connected {
+  background: #00ff88;
+  box-shadow: 0 0 10px #00ff88;
+}
+
+/* Botón de tema */
+.theme-button-container {
+  text-align: right;
+  margin-bottom: 1.5rem;
+}
+
+.theme-toggle-button {
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  background: var(--button-dark);
+  color: var(--accent);
+  border: 1px solid var(--accent-glow);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.theme-toggle-button:hover {
+  background: var(--accent);
+  color: #000;
+  transform: translateY(-2px);
+}
+
+/* Fila de botones */
+.button-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  margin-top: 1em;
+  margin-bottom: 1.5em;
+  flex-wrap: nowrap;
+}
+
+/* Botones base */
+.button {
+  font-size: 1em;
+  font-weight: 500;
+  padding: 0.8em 0.5em;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.4s ease-in-out;
+  pointer-events: auto;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  font-family: inherit;
+  width: 100%;
+  min-height: 50px;
+  white-space: nowrap;
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: left 0.6s;
+}
+
+.button:hover::before {
+  left: 100%;
+}
+
+/* Botones de acción (ambos iguales) */
+.action-button {
+  background: var(--button-dark);
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  box-shadow:
+    inset 2px 5px 10px rgba(0, 0, 0, 0.2),
+    0 0 15px var(--accent-glow),
+    0 4px 10px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  font-weight: 600;
+}
+
+.action-button:hover {
+  background: rgba(0, 255, 213, 0.15);
+  transform: translateY(-3px) scale(1.05);
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--accent-glow);
+  }
+  50% {
+    box-shadow: 0 0 25px var(--accent-glow);
+  }
+}
+
+.button:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Footer */
+.footer-text {
+  margin-top: 2em;
+  font-size: 0.85em;
+  color: var(--form-text);
+  opacity: 0.7;
+  border-top: 1px solid var(--accent-glow);
+  padding-top: 1em;
+  text-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* Asegurar fondo */
+iframe {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  z-index: -2;
+}
+
+canvas {
+  pointer-events: none !important;
+}
+
+/* Efecto partículas - ELIMINADO COLOR AZUL */
+.form::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: transparent !important;
+  border-radius: 25px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Enlaces */
+.button-row a {
+  text-decoration: none;
+  display: inline-block;
+  flex: 1;
+  min-width: 160px;
+}
+
+/* Botones del mismo ancho */
+.button-row .button {
+  width: 100%;
+  min-width: 0;
+}
+
+/* === ELIMINAR FONDOS AZULES GLOBALES === */
+body {
+  background: transparent !important;
+}
+
+html {
+  background: transparent !important;
+}
+
+#root {
+  background: transparent !important;
+}
+
+/* Eliminar cualquier gradiente azul */
+.background,
+.bg-gradient,
+.gradient-bg {
+  background: transparent !important;
+}
+
+/* === MEDIA QUERIES PARA APP.CSS === */
+@media (max-width: 768px) {
+  .form {
+    width: 90%;
+    max-width: 400px;
+    padding: 2em 1.5em;
+  }
+  
+  #heading {
+    font-size: 1.4em;
+  }
+  
+  .button {
+    padding: 0.7em 0.3em;
+    font-size: 0.95em;
+  }
+
+  .button-row a {
+    min-width: 140px;
+  }
+}
+
+@media (max-width: 480px) {
+  .form {
+    width: 95%;
+    padding: 1.5em 1.25em;
+    border-radius: 20px;
+  }
+  
+  #heading {
+    font-size: 1.25em;
+  }
+  
+  .button-row {
+    flex-direction: row;
+  }
+  
+  .button {
+    padding: 0.8em 0.2em;
+    font-size: 0.85em;
+  }
+
+  .button-row a {
+    min-width: 130px;
+  }
+}
+
+@media (max-width: 360px) {
+  .form {
+    padding: 1.25em 1em;
+  }
+  
+  #heading {
+    font-size: 1.1em;
+  }
+  
+  .button {
+    padding: 0.7em 0.1em;
+    font-size: 0.8em;
+  }
+
+  .button-row a {
+    min-width: 120px;
+  }
+}

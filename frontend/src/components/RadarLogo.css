@@ -1,0 +1,572 @@
+/* RadarLogo.css - Logo tipo radar animado COMPLETAMENTE RESPONSIVO */
+.radar-logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.radar-loader {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  background: #1f2937; /* Fallback para --bg-sidebar */
+  background: var(--bg-sidebar, #1f2937);
+  border-radius: 50%;
+  box-shadow: inset 0px 0px 7px #10b981; /* Fallback para --accent-success */
+  box-shadow: inset 0px 0px 7px var(--accent-success, #10b981);
+  border: 1px solid #10b981; /* Fallback */
+  border: 1px solid var(--accent-success, #10b981);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.radar-loader::before {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  background: transparent;
+  border: 1px solid #10b981; /* Fallback */
+  border: 1px solid var(--accent-success, #10b981);
+  border-radius: 50%;
+  box-shadow: inset 0px 0px 5px #10b981; /* Fallback */
+  box-shadow: inset 0px 0px 5px var(--accent-success, #10b981);
+}
+
+.radar-loader::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #10b981; /* Fallback */
+  border: 1px solid var(--accent-success, #10b981);
+  box-shadow: inset 0px 0px 3px #10b981; /* Fallback */
+  box-shadow: inset 0px 0px 3px var(--accent-success, #10b981);
+}
+
+.radar-loader span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  transform-origin: top left;
+  animation: radar-animation 2s linear infinite;
+  box-shadow: -15px -45px 20px -30px #10b981; /* Fallback */
+  box-shadow: -15px -45px 20px -30px var(--accent-success, #10b981);
+  border-top: 2px solid #10b981; /* Fallback */
+  border-top: 2px solid var(--accent-success, #10b981);
+}
+
+.radar-loader span::before {
+  display: none;
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 15%;
+  height: 100%;
+  background: #10b981; /* Fallback */
+  background: var(--accent-success, #10b981);
+  transform-origin: top left;
+  transform: rotate(-90deg);
+  filter: blur(15px) drop-shadow(10px 0px 10px #10b981); /* Fallback */
+  filter: blur(15px) drop-shadow(10px 0px 10px var(--accent-success, #10b981));
+}
+
+@keyframes radar-animation {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Posiciones de los dots - Base */
+#dot-1 {
+  --dot-start-top: 50px;
+  --dot-start-left: 75px;
+  --dot-end-top: 65px;
+  --dot-end-left: 10px;
+  --delay: 0s;
+}
+
+#dot-2 {
+  --dot-start-top: 50px;
+  --dot-start-left: 0px;
+  --dot-end-top: -2px;
+  --dot-end-left: 45px;
+  --delay: 0s;
+}
+
+#dot-3 {
+  --dot-start-top: 50px;
+  --dot-start-left: 55px;
+  --dot-end-top: 9px;
+  --dot-end-left: 9px;
+  --delay: 0s;
+}
+
+#dot-4 {
+  --dot-start-top: 55px;
+  --dot-start-left: 80px;
+  --dot-end-top: 70px;
+  --dot-end-left: 15px;
+  --delay: 0s;
+}
+
+#dot-5 {
+  --dot-start-top: -3px;
+  --dot-start-left: 42px;
+  --dot-end-top: 62px;
+  --dot-end-left: 60px;
+  --delay: 4s;
+}
+
+.dot {
+  width: 3px;
+  height: 3px;
+  position: absolute;
+  top: var(--dot-start-top);
+  left: var(--dot-start-left);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255);
+  box-shadow: inset 0px 0px 6px 1px rgba(0, 255, 182, 0.5),
+    0px 0px 6px 1px rgba(0, 255, 135, 0.3);
+  animation: dot-fly 32s linear infinite;
+  animation-delay: var(--delay);
+  transition: all 0.3s ease;
+}
+
+@keyframes dot-fly {
+  0% {
+    top: var(--dot-start-top);
+    left: var(--dot-start-left);
+  }
+
+  100% {
+    top: var(--dot-end-top);
+    left: var(--dot-end-left);
+  }
+
+  5%,
+  15%,
+  25%,
+  35%,
+  45%,
+  55%,
+  65%,
+  75%,
+  85%,
+  95% {
+    background: rgba(255, 255, 255, 1);
+    box-shadow: inset 0 0 6px 1px rgba(0, 255, 182, 0.5),
+      0 0 9px 1px rgba(0, 255, 135, 1);
+  }
+
+  0%,
+  10%,
+  20%,
+  30%,
+  40%,
+  50%,
+  60%,
+  70%,
+  80%,
+  90% {
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: inset 0 0 6px 1px rgba(0, 255, 182, 0.5),
+      0 0 3px 1px rgba(0, 255, 135, 0.3);
+  }
+}
+
+/* Texto del logo - Opcional */
+.logo-text {
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.logo-title {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  color: #10b981;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.logo-subtitle {
+  display: block;
+  font-size: 8px;
+  color: #9ca3af;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ============================================= */
+/* MEDIA QUERIES COMPLETAMENTE RESPONSIVAS */
+/* ============================================= */
+
+/* Tabletas (768px) */
+@media (max-width: 768px) {
+  .radar-logo-container {
+    padding: 8px;
+  }
+  
+  .radar-loader {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .radar-loader::before {
+    inset: 12px;
+  }
+  
+  .radar-loader::after {
+    width: 25px;
+    height: 25px;
+  }
+  
+  /* Ajustar posiciones de dots para tamaño reducido */
+  #dot-1 {
+    --dot-start-top: 45px;
+    --dot-start-left: 65px;
+    --dot-end-top: 55px;
+    --dot-end-left: 8px;
+  }
+  
+  #dot-2 {
+    --dot-start-top: 45px;
+    --dot-start-left: 0px;
+    --dot-end-top: -2px;
+    --dot-end-left: 40px;
+  }
+  
+  #dot-3 {
+    --dot-start-top: 45px;
+    --dot-start-left: 48px;
+    --dot-end-top: 8px;
+    --dot-end-left: 8px;
+  }
+  
+  #dot-4 {
+    --dot-start-top: 48px;
+    --dot-start-left: 70px;
+    --dot-end-top: 60px;
+    --dot-end-left: 12px;
+  }
+  
+  #dot-5 {
+    --dot-start-top: -3px;
+    --dot-start-left: 37px;
+    --dot-end-top: 55px;
+    --dot-end-left: 52px;
+  }
+  
+  .dot {
+    width: 2.5px;
+    height: 2.5px;
+  }
+  
+  .logo-text {
+    bottom: -22px;
+  }
+  
+  .logo-title {
+    font-size: 11px;
+  }
+  
+  .logo-subtitle {
+    font-size: 7px;
+  }
+}
+
+/* Móviles grandes (640px) */
+@media (max-width: 640px) {
+  .radar-logo-container {
+    padding: 6px;
+  }
+  
+  .radar-loader {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .radar-loader::before {
+    inset: 10px;
+  }
+  
+  .radar-loader::after {
+    width: 22px;
+    height: 22px;
+  }
+  
+  /* Ajustar posiciones de dots para tamaño reducido */
+  #dot-1 {
+    --dot-start-top: 38px;
+    --dot-start-left: 56px;
+    --dot-end-top: 48px;
+    --dot-end-left: 6px;
+  }
+  
+  #dot-2 {
+    --dot-start-top: 38px;
+    --dot-start-left: 0px;
+    --dot-end-top: -2px;
+    --dot-end-left: 34px;
+  }
+  
+  #dot-3 {
+    --dot-start-top: 38px;
+    --dot-start-left: 41px;
+    --dot-end-top: 6px;
+    --dot-end-left: 6px;
+  }
+  
+  #dot-4 {
+    --dot-start-top: 41px;
+    --dot-start-left: 60px;
+    --dot-end-top: 52px;
+    --dot-end-left: 10px;
+  }
+  
+  #dot-5 {
+    --dot-start-top: -3px;
+    --dot-start-left: 32px;
+    --dot-end-top: 48px;
+    --dot-end-left: 45px;
+  }
+  
+  .dot {
+    width: 2px;
+    height: 2px;
+  }
+  
+  .logo-text {
+    bottom: -20px;
+  }
+  
+  .logo-title {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+  
+  .logo-subtitle {
+    font-size: 6px;
+    letter-spacing: 0.8px;
+  }
+}
+
+/* Móviles (480px) */
+@media (max-width: 480px) {
+  .radar-logo-container {
+    padding: 4px;
+  }
+  
+  .radar-loader {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .radar-loader::before {
+    inset: 8px;
+  }
+  
+  .radar-loader::after {
+    width: 18px;
+    height: 18px;
+  }
+  
+  /* Ajustar posiciones de dots para tamaño reducido */
+  #dot-1 {
+    --dot-start-top: 32px;
+    --dot-start-left: 47px;
+    --dot-end-top: 40px;
+    --dot-end-left: 5px;
+  }
+  
+  #dot-2 {
+    --dot-start-top: 32px;
+    --dot-start-left: 0px;
+    --dot-end-top: -2px;
+    --dot-end-left: 28px;
+  }
+  
+  #dot-3 {
+    --dot-start-top: 32px;
+    --dot-start-left: 34px;
+    --dot-end-top: 5px;
+    --dot-end-left: 5px;
+  }
+  
+  #dot-4 {
+    --dot-start-top: 34px;
+    --dot-start-left: 50px;
+    --dot-end-top: 43px;
+    --dot-end-left: 8px;
+  }
+  
+  #dot-5 {
+    --dot-start-top: -3px;
+    --dot-start-left: 26px;
+    --dot-end-top: 40px;
+    --dot-end-left: 37px;
+  }
+  
+  .logo-text {
+    bottom: -18px;
+  }
+  
+  .logo-title {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  
+  .logo-subtitle {
+    font-size: 5px;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* Móviles muy pequeños (360px) */
+@media (max-width: 360px) {
+  .radar-logo-container {
+    padding: 3px;
+  }
+  
+  .radar-loader {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .radar-loader::before {
+    inset: 7px;
+  }
+  
+  .radar-loader::after {
+    width: 16px;
+    height: 16px;
+  }
+  
+  /* Ajustar posiciones de dots para tamaño reducido */
+  #dot-1 {
+    --dot-start-top: 29px;
+    --dot-start-left: 42px;
+    --dot-end-top: 36px;
+    --dot-end-left: 4px;
+  }
+  
+  #dot-2 {
+    --dot-start-top: 29px;
+    --dot-start-left: 0px;
+    --dot-end-top: -2px;
+    --dot-end-left: 25px;
+  }
+  
+  #dot-3 {
+    --dot-start-top: 29px;
+    --dot-start-left: 31px;
+    --dot-end-top: 4px;
+    --dot-end-left: 4px;
+  }
+  
+  #dot-4 {
+    --dot-start-top: 31px;
+    --dot-start-left: 45px;
+    --dot-end-top: 39px;
+    --dot-end-left: 7px;
+  }
+  
+  #dot-5 {
+    --dot-start-top: -3px;
+    --dot-start-left: 24px;
+    --dot-end-top: 36px;
+    --dot-end-left: 33px;
+  }
+  
+  .dot {
+    width: 1.5px;
+    height: 1.5px;
+  }
+  
+  .logo-text {
+    bottom: -16px;
+  }
+  
+  .logo-title {
+    font-size: 8px;
+  }
+  
+  .logo-subtitle {
+    font-size: 4px;
+  }
+}
+
+/* ============================================= */
+/* MEJORAS DE ACCESIBILIDAD Y RENDIMIENTO */
+/* ============================================= */
+
+/* Reducir animaciones si el usuario prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .radar-loader span {
+    animation: none;
+  }
+  
+  .dot {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* Modo oscuro del sistema */
+@media (prefers-color-scheme: dark) {
+  .radar-loader {
+    background: #111827;
+  }
+}
+
+/* Estados de hover para interactividad */
+@media (hover: hover) {
+  .radar-logo-container:hover .radar-loader {
+    transform: scale(1.05);
+    box-shadow: inset 0px 0px 10px var(--accent-success, #10b981),
+                0px 0px 15px rgba(16, 185, 129, 0.3);
+  }
+}
+
+/* Mejoras para pantallas táctiles */
+@media (hover: none) and (pointer: coarse) {
+  .radar-logo-container {
+    padding: 12px; /* Más espacio para tocar */
+  }
+  
+  .radar-loader:active {
+    transform: scale(0.95);
+    transition: transform 0.1s ease;
+  }
+}
+
+/* Alto contraste para accesibilidad */
+@media (prefers-contrast: high) {
+  .radar-loader {
+    border-width: 2px;
+    box-shadow: inset 0px 0px 10px var(--accent-success, #10b981);
+  }
+  
+  .dot {
+    width: 4px;
+    height: 4px;
+    background: white;
+  }
+}

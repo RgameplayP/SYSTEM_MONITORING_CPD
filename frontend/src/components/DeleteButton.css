@@ -1,0 +1,132 @@
+/* From Uiverse.io by Shubh0408 - Adaptado para React */
+.deleteBtn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px solid rgb(153, 27, 27);
+  background-color: rgb(248, 113, 113);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Tamaños */
+.deleteBtn.small {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+
+.deleteBtn.medium {
+  width: 55px;
+  height: 55px;
+  border-radius: 16px;
+}
+
+.deleteBtn.large {
+  width: 70px;
+  height: 70px;
+  border-radius: 20px;
+}
+
+/* Efecto hover */
+.deleteBtn:hover {
+  background-color: rgb(220, 38, 38);
+  border-color: rgb(127, 29, 29);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(220, 38, 38, 0.3);
+}
+
+/* Parte superior del bote de basura */
+.deleteBtn__trash-top {
+  position: absolute;
+  fill: white;
+  transition: all 0.5s ease;
+}
+
+.deleteBtn.small .deleteBtn__trash-top {
+  top: -18px;
+  height: 12px;
+  width: 12px;
+}
+
+.deleteBtn.medium .deleteBtn__trash-top {
+  top: -24px;
+  height: 15px;
+  width: 15px;
+}
+
+.deleteBtn.large .deleteBtn__trash-top {
+  top: -30px;
+  height: 18px;
+  width: 18px;
+}
+
+.deleteBtn:hover .deleteBtn__trash-top {
+  top: 50%;
+  transform: translateY(-50%);
+  animation: spin 1.4s linear;
+}
+
+/* Línea animada */
+.deleteBtn__line {
+  fill: none;
+  transform-origin: right;
+  transition: transform 0.5s ease;
+}
+
+.deleteBtn.small .deleteBtn__line {
+  width: 12px;
+}
+
+.deleteBtn.medium .deleteBtn__line {
+  width: 16px;
+}
+
+.deleteBtn.large .deleteBtn__line {
+  width: 20px;
+}
+
+.deleteBtn:hover .deleteBtn__line {
+  transform: rotate(90deg);
+}
+
+/* Bote de basura principal */
+.deleteBtn__trash {
+  fill: none;
+}
+
+.deleteBtn.small .deleteBtn__trash {
+  width: 12px;
+}
+
+.deleteBtn.medium .deleteBtn__trash {
+  width: 16px;
+}
+
+.deleteBtn.large .deleteBtn__trash {
+  width: 20px;
+}
+
+/* Animación de spin */
+@keyframes spin {
+  0% {
+    transform: translateY(-50%) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+/* Efectos adicionales para mejor experiencia */
+.deleteBtn:active {
+  transform: translateY(0);
+  box-shadow: 0 5px 15px rgba(220, 38, 38, 0.4);
+}
+
+/* Asegurar que los SVGs sean visibles */
+.deleteBtn svg {
+  display: block;
+}

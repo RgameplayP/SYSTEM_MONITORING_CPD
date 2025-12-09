@@ -1,0 +1,795 @@
+/* src/components/PlainAdminWrapper.css */
+
+/* Importar fuentes */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
+
+/* Reset para el wrapper */
+.plain-admin-wrapper {
+  font-family: 'Plus+Jakarta+Sans', sans-serif;
+  min-height: 100vh;
+}
+
+.plain-admin-wrapper * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Variables CSS que respetan el tema de DaisyUI */
+.plain-admin-wrapper {
+  --primary: hsl(var(--p));
+  --secondary: hsl(var(--s));
+  --success: hsl(var(--su));
+  --info: hsl(var(--in));
+  --warning: hsl(var(--wa));
+  --danger: hsl(var(--er));
+  --light: hsl(var(--b1));
+  --dark: hsl(var(--bc));
+  
+  /* Sidebar colors que respetan el tema */
+  --sidebar-bg: hsl(var(--b1));
+  --sidebar-text: hsl(var(--bc));
+  --sidebar-active: hsl(var(--p));
+  
+  /* Card colors que respetan el tema */
+  --card-bg: hsl(var(--b1));
+  --card-border: hsl(var(--b2));
+  --text-color: hsl(var(--bc));
+}
+
+/* Modo oscuro específico para DaisyUI */
+[data-theme="dark"] .plain-admin-wrapper {
+  --sidebar-bg: hsl(var(--b1));
+  --sidebar-text: hsl(var(--bc));
+  --sidebar-active: hsl(var(--p));
+  --card-bg: hsl(var(--b1));
+  --card-border: hsl(var(--b2));
+  --text-color: hsl(var(--bc));
+}
+
+/* Modo claro específico para DaisyUI */
+[data-theme="light"] .plain-admin-wrapper {
+  --sidebar-bg: hsl(var(--b1));
+  --sidebar-text: hsl(var(--bc));
+  --sidebar-active: hsl(var(--p));
+  --card-bg: hsl(var(--b1));
+  --card-border: hsl(var(--b2));
+  --text-color: hsl(var(--bc));
+}
+
+/* Sidebar estilo PlainAdmin - MÁS ESTRECHO Y PEGADO A LA IZQUIERDA */
+.plain-admin-wrapper .plain-sidebar {
+  background: var(--sidebar-bg);
+  color: var(--text-color);
+  min-height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 220px; /* Más estrecho */
+  z-index: 1000;
+  transition: all 0.3s;
+  border-right: 1px solid var(--card-border);
+}
+
+.plain-admin-wrapper .plain-sidebar .sidebar-brand {
+  padding: 15px 20px; /* Menos padding */
+  border-bottom: 1px solid var(--card-border);
+}
+
+.plain-admin-wrapper .plain-sidebar .sidebar-brand a {
+  color: var(--text-color);
+  font-size: 20px; /* Título más pequeño */
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.plain-admin-wrapper .plain-sidebar .sidebar-menu {
+  padding: 10px 0; /* Menos padding */
+  margin: 0;
+}
+
+.plain-admin-wrapper .plain-sidebar .sidebar-menu li {
+  list-style: none;
+  margin: 3px 0; /* Menos margen */
+}
+
+.plain-admin-wrapper .plain-sidebar .sidebar-menu li a {
+  color: var(--sidebar-text);
+  text-decoration: none;
+  padding: 10px 15px; /* Menos padding */
+  display: flex;
+  align-items: center;
+  transition: all 0.3s;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-size: 14px; /* Texto más pequeño */
+}
+
+.plain-admin-wrapper .plain-sidebar .sidebar-menu li a:hover,
+.plain-admin-wrapper .plain-sidebar .sidebar-menu li a.active {
+  color: white;
+  background: var(--sidebar-active);
+}
+
+.plain-admin-wrapper .plain-sidebar .sidebar-menu li a i {
+  margin-right: 8px; /* Menos espacio */
+  font-size: 16px; /* Iconos más pequeños */
+}
+
+/* Navbar superior - AJUSTADO AL SIDEBAR ESTRECHO */
+.plain-admin-wrapper .plain-navbar {
+  background: var(--card-bg);
+  color: var(--text-color);
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.1);
+  margin-left: 220px; /* Ajustado al sidebar estrecho */
+  padding: 0 20px;
+  height: 60px; /* Navbar más bajo */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 220px; /* Ajustado al sidebar estrecho */
+  z-index: 999;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.plain-admin-wrapper .plain-navbar .navbar-content {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.plain-admin-wrapper .plain-navbar .search-box {
+  position: relative;
+  max-width: 300px; /* Búsqueda más estrecha */
+  width: 100%;
+}
+
+.plain-admin-wrapper .plain-navbar .search-box input {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-color);
+  padding: 8px 12px 8px 35px; /* Menos padding */
+  border-radius: 6px;
+  width: 100%;
+  font-size: 13px; /* Texto más pequeño */
+}
+
+.plain-admin-wrapper .plain-navbar .search-box input::placeholder {
+  color: var(--sidebar-text);
+}
+
+.plain-admin-wrapper .plain-navbar .search-box i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--sidebar-text);
+  font-size: 14px; /* Icono más pequeño */
+}
+
+.plain-admin-wrapper .plain-navbar .navbar-items {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Menos espacio entre items */
+}
+
+/* Main content area - AJUSTADO AL SIDEBAR ESTRECHO */
+.plain-admin-wrapper .plain-main-content {
+  margin-left: 220px; /* Ajustado al sidebar estrecho */
+  margin-top: 60px; /* Ajustado al navbar más bajo */
+  padding: 25px;
+  min-height: calc(100vh - 60px);
+  background: var(--light);
+  color: var(--text-color);
+}
+
+/* Cards estilo PlainAdmin - RESPETA EL TEMA */
+.plain-admin-wrapper .plain-card {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.plain-admin-wrapper .plain-card .card-header {
+  background: transparent;
+  border-bottom: 1px solid var(--card-border);
+  padding: 15px 20px; /* Menos padding */
+}
+
+.plain-admin-wrapper .plain-card .card-body {
+  padding: 20px; /* Menos padding */
+  color: var(--text-color);
+}
+
+.plain-admin-wrapper .plain-card .card-title {
+  font-size: 16px; /* Título más pequeño */
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 0;
+}
+
+/* Grid system mejorado */
+.plain-admin-wrapper .plain-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Tarjetas más estrechas */
+  gap: 20px; /* Menos espacio */
+  margin-bottom: 20px;
+}
+
+/* AJUSTES ESPECÍFICOS PARA LAS GRÁFICAS */
+.plain-admin-wrapper .charts-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem; /* Menos espacio */
+  margin-top: 1.5rem;
+}
+
+.plain-admin-wrapper .sensors-charts-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem; /* Menos espacio */
+  margin-top: 1rem;
+}
+
+.plain-admin-wrapper .chart-card {
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 1.25rem; /* Menos padding */
+  border: 1px solid var(--card-border);
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.plain-admin-wrapper .chart-card h3 {
+  margin-bottom: 0.5rem;
+  color: var(--text-color);
+  font-size: 1.1rem; /* Título más pequeño */
+  font-weight: 600;
+}
+
+.plain-admin-wrapper .sensor-info {
+  font-size: 0.85rem; /* Texto más pequeño */
+  color: var(--text-color);
+  opacity: 0.7;
+  margin-bottom: 1rem;
+}
+
+/* ========================================================================= */
+/* ESTILOS ESPECÍFICOS PARA EL WEATHER WIDGET - EXCLUSIVOS Y SOBRESCRIBIENDO */
+/* ========================================================================= */
+
+/* Contenedor principal del weather widget - ESTILOS ESPECÍFICOS */
+.plain-admin-wrapper .weather-widget-container {
+  max-width: 420px !important;
+  margin: 0 auto 2rem auto !important;
+  width: 100% !important;
+}
+
+/* Widget del clima - ESTILOS ESPECÍFICOS QUE SOBRESCRIBEN */
+.plain-admin-wrapper .weather-widget {
+  background: var(--card-bg, #ffffff) !important;
+  border-radius: 16px !important;
+  padding: 2.5rem !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid var(--border-color, #e5e7eb) !important;
+  max-width: 420px !important;
+  margin: 0 auto 2rem auto !important;
+  min-height: 380px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  position: relative !important;
+  width: 100% !important;
+}
+
+/* Reset completo de cualquier estilo de plain-card que afecte al weather widget */
+.plain-admin-wrapper .weather-widget.plain-card,
+.plain-admin-wrapper .weather-widget-container .plain-card {
+  all: unset !important;
+  background: var(--card-bg, #ffffff) !important;
+  border-radius: 16px !important;
+  padding: 2.5rem !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid var(--border-color, #e5e7eb) !important;
+  max-width: 420px !important;
+  margin: 0 auto 2rem auto !important;
+  min-height: 380px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  width: 100% !important;
+}
+
+/* Contenido del weather widget */
+.plain-admin-wrapper .weather-widget .weather-content {
+  text-align: center !important;
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 1.5rem !important;
+  width: 100% !important;
+}
+
+/* Sección superior - Temperatura y ubicación */
+.plain-admin-wrapper .weather-widget .weather-top {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  margin-bottom: 1.5rem !important;
+  width: 100% !important;
+}
+
+.plain-admin-wrapper .weather-widget .weather-icon {
+  font-size: 4rem !important;
+  margin-bottom: 0.5rem !important;
+  line-height: 1 !important;
+}
+
+.plain-admin-wrapper .weather-widget .weather-temp {
+  font-size: 3.5rem !important;
+  font-weight: 800 !important;
+  margin-bottom: 0.5rem !important;
+  color: var(--text-color, #1f2937) !important;
+  line-height: 1 !important;
+  letter-spacing: -1px !important;
+}
+
+.plain-admin-wrapper .weather-widget .weather-location {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+  margin-bottom: 0.5rem !important;
+  color: var(--text-color, #1f2937) !important;
+  opacity: 0.9 !important;
+  font-size: 1.3rem !important;
+  font-weight: 600 !important;
+  width: 100% !important;
+}
+
+.plain-admin-wrapper .weather-widget .weather-description {
+  font-size: 1.1rem !important;
+  color: var(--text-color, #1f2937) !important;
+  opacity: 0.8 !important;
+  margin-bottom: 2rem !important;
+  font-weight: 500 !important;
+}
+
+/* Sección de detalles - MEJOR DISEÑO */
+.plain-admin-wrapper .weather-widget .weather-details {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 1.2rem !important;
+  margin-top: auto !important;
+  width: 100% !important;
+}
+
+.plain-admin-wrapper .weather-widget .weather-detail {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  padding: 1.2rem 0.8rem !important;
+  background: var(--card-bg, #ffffff) !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--border-color, #e5e7eb) !important;
+  min-height: 100px !important;
+  justify-content: center !important;
+  transition: all 0.3s ease !important;
+  width: 100% !important;
+}
+
+.plain-admin-wrapper .weather-widget .weather-detail:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+.plain-admin-wrapper .weather-widget .detail-icon {
+  font-size: 1.8rem !important;
+  margin-bottom: 0.6rem !important;
+  line-height: 1 !important;
+}
+
+.plain-admin-wrapper .weather-widget .detail-label {
+  font-size: 0.85rem !important;
+  color: var(--text-color, #1f2937) !important;
+  opacity: 0.7 !important;
+  margin-bottom: 0.4rem !important;
+  font-weight: 500 !important;
+  text-align: center !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+
+.plain-admin-wrapper .weather-widget .detail-value {
+  font-size: 1.3rem !important;
+  font-weight: 700 !important;
+  color: var(--text-color, #1f2937) !important;
+  line-height: 1 !important;
+}
+
+/* Si el widget tiene una clase diferente, aplica los mismos estilos */
+.plain-admin-wrapper .weather-container {
+  background: var(--card-bg, #ffffff) !important;
+  border-radius: 16px !important;
+  padding: 2.5rem !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid var(--border-color, #e5e7eb) !important;
+  max-width: 420px !important;
+  margin: 0 auto 2rem auto !important;
+  min-height: 380px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  width: 100% !important;
+}
+
+.plain-admin-wrapper .weather-container .weather-content {
+  text-align: center !important;
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 1.5rem !important;
+  width: 100% !important;
+}
+
+/* Reset completo para cualquier card body dentro del weather widget */
+.plain-admin-wrapper .weather-widget .card-body,
+.plain-admin-wrapper .weather-widget-container .card-body,
+.plain-admin-wrapper .weather-container .card-body {
+  all: unset !important;
+  text-align: center !important;
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 1.5rem !important;
+  width: 100% !important;
+}
+
+/* ========================================================================= */
+/* FIN DE ESTILOS DEL WEATHER WIDGET */
+/* ========================================================================= */
+
+/* AJUSTE ESPECÍFICO PARA EL WIDGET DEL CLIMA - MÁS PEQUEÑO */
+.plain-admin-wrapper .weather-widget-container {
+  max-width: 350px; /* Más pequeño */
+  margin: 0 auto 1.5rem auto;
+}
+
+/* Controles para gráficas híbridas */
+.plain-admin-wrapper .hybrid-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem; /* Menos espacio */
+  margin-top: auto;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--card-border);
+}
+
+.plain-admin-wrapper .control-btn {
+  padding: 0.4rem 0.8rem; /* Botones más pequeños */
+  border: none;
+  border-radius: 6px;
+  font-size: 0.85rem; /* Texto más pequeño */
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 140px; /* Botones más estrechos */
+}
+
+.plain-admin-wrapper .control-btn.btn-visible {
+  background-color: #3b82f6;
+  color: white;
+  border: 1px solid #3b82f6;
+}
+
+.plain-admin-wrapper .control-btn.btn-hidden {
+  background-color: #6b7280;
+  color: white;
+  border: 1px solid #6b7280;
+}
+
+.plain-admin-wrapper .control-btn:hover {
+  transform: translateY(-1px); /* Efecto más sutil */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.plain-admin-wrapper .control-btn:active {
+  transform: translateY(0);
+}
+
+/* Mensaje cuando no hay sensores */
+.plain-admin-wrapper .no-sensors-message {
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 2rem; /* Menos padding */
+  text-align: center;
+  border: 2px dashed var(--card-border);
+  margin: 1.5rem 0;
+  grid-column: 1 / -1;
+}
+
+.plain-admin-wrapper .no-sensors-message h3 {
+  color: var(--text-color);
+  margin-bottom: 0.8rem;
+  font-size: 1.1rem; /* Título más pequeño */
+}
+
+.plain-admin-wrapper .no-sensors-message p {
+  color: var(--text-color);
+  opacity: 0.7;
+  font-size: 0.9rem; /* Texto más pequeño */
+}
+
+/* Botones PlainAdmin - MÁS PEQUEÑOS */
+.plain-admin-wrapper .btn-plain-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+  border-radius: 6px;
+  padding: 8px 16px; /* Menos padding */
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 14px; /* Texto más pequeño */
+}
+
+.plain-admin-wrapper .btn-plain-primary:hover {
+  opacity: 0.9;
+  color: white;
+}
+
+/* Estilos para los badges - MÁS PEQUEÑOS */
+.plain-admin-wrapper .badge {
+  display: inline-block;
+  padding: 0.25em 0.5em; /* Menos padding */
+  font-size: 0.7em; /* Más pequeño */
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  border-radius: 0.25rem;
+}
+
+.plain-admin-wrapper .badge-success {
+  color: white;
+  background-color: var(--success);
+}
+
+.plain-admin-wrapper .badge-warning {
+  color: black;
+  background-color: var(--warning);
+}
+
+.plain-admin-wrapper .badge-danger {
+  color: white;
+  background-color: var(--danger);
+}
+
+/* Estilos para el dropdown - MÁS PEQUEÑO */
+.plain-admin-wrapper .dropdown {
+  position: relative;
+}
+
+.plain-admin-wrapper .dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1000;
+  display: none;
+  min-width: 9rem; /* Más estrecho */
+  padding: 0.4rem 0; /* Menos padding */
+  margin: 0.1rem 0 0;
+  font-size: 0.8rem; /* Texto más pequeño */
+  color: var(--text-color);
+  text-align: left;
+  list-style: none;
+  background-color: var(--card-bg);
+  background-clip: padding-box;
+  border: 1px solid var(--card-border);
+  border-radius: 0.3rem;
+  box-shadow: 0 0.3rem 0.8rem rgba(0, 0, 0, 0.12);
+}
+
+.plain-admin-wrapper .dropdown-menu.show {
+  display: block;
+}
+
+.plain-admin-wrapper .dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 0.4rem 0.8rem; /* Menos padding */
+  clear: both;
+  font-weight: 400;
+  color: var(--text-color);
+  text-align: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  background-color: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 0.8rem; /* Texto más pequeño */
+}
+
+.plain-admin-wrapper .dropdown-item:hover {
+  background-color: var(--card-border);
+}
+
+/* Avatar styles - MÁS PEQUEÑO */
+.plain-admin-wrapper .avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plain-admin-wrapper .avatar-sm {
+  width: 28px; /* Más pequeño */
+  height: 28px;
+}
+
+.plain-admin-wrapper .rounded-circle {
+  border-radius: 50% !important;
+}
+
+/* Text utilities */
+.plain-admin-wrapper .text-muted {
+  color: var(--sidebar-text) !important;
+}
+
+.plain-admin-wrapper .text-primary {
+  color: var(--primary) !important;
+}
+
+.plain-admin-wrapper .text-warning {
+  color: var(--warning) !important;
+}
+
+.plain-admin-wrapper .text-danger {
+  color: var(--danger) !important;
+}
+
+.plain-admin-wrapper .fw-semibold {
+  font-weight: 600 !important;
+}
+
+.plain-admin-wrapper .fw-bold {
+  font-weight: 700 !important;
+}
+
+/* Background utilities */
+.plain-admin-wrapper .bg-light {
+  background-color: var(--card-border) !important;
+}
+
+.plain-admin-wrapper .bg-success {
+  background-color: var(--success) !important;
+}
+
+.plain-admin-wrapper .bg-warning {
+  background-color: var(--warning) !important;
+}
+
+/* Spacing utilities - AJUSTADOS */
+.plain-admin-wrapper .mb-0 { margin-bottom: 0 !important; }
+.plain-admin-wrapper .mb-1 { margin-bottom: 0.2rem !important; }
+.plain-admin-wrapper .mb-2 { margin-bottom: 0.4rem !important; }
+.plain-admin-wrapper .mb-3 { margin-bottom: 0.8rem !important; }
+.plain-admin-wrapper .mb-4 { margin-bottom: 1.2rem !important; }
+.plain-admin-wrapper .mt-3 { margin-top: 0.8rem !important; }
+.plain-admin-wrapper .me-2 { margin-right: 0.4rem !important; }
+.plain-admin-wrapper .me-3 { margin-right: 0.8rem !important; }
+.plain-admin-wrapper .ms-2 { margin-left: 0.4rem !important; }
+.plain-admin-wrapper .p-3 { padding: 0.8rem !important; }
+
+/* Display utilities */
+.plain-admin-wrapper .d-flex { display: flex !important; }
+.plain-admin-wrapper .d-none { display: none !important; }
+.plain-admin-wrapper .d-md-inline { display: inline !important; }
+.plain-admin-wrapper .d-md-none { display: none !important; }
+
+/* Flex utilities */
+.plain-admin-wrapper .align-items-center { align-items: center !important; }
+.plain-admin-wrapper .justify-content-between { justify-content: space-between !important; }
+
+/* Estilos específicos para el contenido del dashboard */
+.plain-admin-wrapper .alerts-section {
+  margin-bottom: 1.5rem;
+}
+
+.plain-admin-wrapper .clima-user-section {
+  margin-top: 1.5rem;
+}
+
+.plain-admin-wrapper .sensors-section {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--card-border);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .plain-admin-wrapper .plain-sidebar {
+    transform: translateX(-100%);
+    width: 200px; /* Aún más estrecho en móvil */
+  }
+  
+  .plain-admin-wrapper .plain-sidebar.active {
+    transform: translateX(0);
+  }
+  
+  .plain-admin-wrapper .plain-navbar {
+    margin-left: 0;
+    left: 0;
+  }
+  
+  .plain-admin-wrapper .plain-main-content {
+    margin-left: 0;
+    padding: 15px;
+  }
+  
+  .plain-admin-wrapper .plain-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .plain-admin-wrapper .charts-wrapper,
+  .plain-admin-wrapper .sensors-charts-wrapper {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  /* Ajustes responsive para el weather widget */
+  .plain-admin-wrapper .weather-widget,
+  .plain-admin-wrapper .weather-widget-container,
+  .plain-admin-wrapper .weather-container {
+    min-height: 350px !important;
+    padding: 2rem !important;
+    max-width: 100% !important;
+    margin: 0 auto 1.5rem auto !important;
+  }
+  
+  .plain-admin-wrapper .weather-widget .weather-temp {
+    font-size: 3rem !important;
+  }
+  
+  .plain-admin-wrapper .weather-widget .weather-icon {
+    font-size: 3.5rem !important;
+  }
+  
+  .plain-admin-wrapper .weather-widget .weather-location {
+    font-size: 1.1rem !important;
+  }
+  
+  .plain-admin-wrapper .d-md-none {
+    display: block !important;
+  }
+  
+  .plain-admin-wrapper .d-md-inline {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .plain-admin-wrapper .d-md-none {
+    display: none !important;
+  }
+  
+  .plain-admin-wrapper .d-md-inline {
+    display: inline !important;
+  }
+}

@@ -1,0 +1,243 @@
+/* From Uiverse.io by Javierrocadev - Adaptado para sidebar */
+.hamburger-container {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.hamburger-card {
+  width: 30px;
+  height: 30px;
+  background: #000000;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #18D322;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.hamburger-card:hover {
+  transform: scale(1.1);
+  border-color: #2fbb39;
+  box-shadow: 0 0 10px rgba(24, 211, 34, 0.5);
+}
+
+.hamburger-card::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 30px;
+  left: 49%;
+  background-color: #18D322;
+  animation: hamburger-rotate 3s linear infinite;
+  z-index: 6;
+}
+
+.hamburger-card::before {
+  content: "";
+  position: absolute;
+  width: 0px;
+  height: 30px;
+  left: 49%;
+  transform: rotate(-4deg);
+  background-color: #18D322;
+  animation: hamburger-rotate 3s linear infinite;
+  box-shadow: 0 0 5px 5px #2fbb39;
+  z-index: 6;
+}
+
+.hamburger-circle {
+  width: 15px;
+  height: 15px;
+  border: 1px solid #18D322;
+  border-radius: 50%;
+  position: relative;
+}
+
+.hamburger-circle::before {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  border: 1px solid #18D322;
+  border-radius: 50%;
+}
+
+.hamburger-circle::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  border: 1px solid #18D322;
+  border-radius: 50%;
+}
+
+.hamburger-dot {
+  width: 3px;
+  height: 3px;
+  top: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #18D322;
+  border-radius: 50%;
+  position: absolute;
+  animation: hamburger-doted 1.5s ease infinite;
+}
+
+.hamburger-dot2 {
+  width: 3px;
+  height: 3px;
+  top: 75%;
+  right: 25%;
+  background-color: #18D322;
+  border-radius: 50%;
+  position: absolute;
+  animation: hamburger-doted 1.5s 1.2s ease infinite;
+}
+
+@keyframes hamburger-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hamburger-doted {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 5px 3px rgba(24, 211, 33, 0.3), 0 0 5px 5px rgba(24, 211, 33, 0.3);
+  }
+  60% {
+    transform: scale(0.95);
+    box-shadow: 0 0 5px 3px rgba(24, 211, 33, 0.3), 0 0 5px 5px rgba(24, 211, 33, 0.3);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(24, 211, 33, 0.7), 0 0 0 0 rgba(24, 211, 33, 0.5), 0 0 0 0 rgba(24, 211, 33, 0.3);
+    opacity: 0;
+  }
+}
+
+/* Sidebar base styles */
+.sidebar-header {
+  padding: 1rem;
+  border-bottom: 1px solid #374151;
+}
+
+.user-info {
+  padding: 1rem;
+  border-bottom: 1px solid #374151;
+}
+
+.nav-section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.nav-menu a {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  color: #d1d5db;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border-radius: 0.5rem;
+  pointer-events: auto !important; /* Aseguramos que los clics funcionen */
+}
+
+.nav-menu a:hover {
+  background: #374151;
+  color: white;
+}
+
+.nav-menu .active-link {
+  background: #374151;
+  color: white;
+}
+
+.sidebar-footer {
+  padding: 1rem;
+  border-top: 1px solid #374151;
+}
+
+/* Botón cerrar sesión */
+.logout-btn {
+  pointer-events: auto !important; /* Aseguramos que los clics funcionen */
+  cursor: pointer !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar-nav {
+    padding: 0.875rem;
+  }
+}
+
+/* Scrollbar personalizado */
+.sidebar-nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+  background: #374151;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: #6b7280;
+  border-radius: 2px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Z-INDEX FIXES - IMPORTANTE */
+.fixed.inset-0.bg-black.bg-opacity-50 {
+  z-index: 40 !important; /* Overlay */
+}
+
+.fixed.left-0.top-0.h-screen {
+  z-index: 50 !important; /* Sidebar - mayor que overlay */
+}
+
+/* Asegurar que los elementos dentro del sidebar sean clickeables */
+.fixed.left-0.top-0.h-screen * {
+  pointer-events: auto !important;
+}
+
+/* Override cualquier estilo que pueda estar bloqueando los clics */
+.fixed.left-0.top-0.h-screen a,
+.fixed.left-0.top-0.h-screen button,
+.fixed.left-0.top-0.h-screen .nav-menu * {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* En móvil, asegurar que el sidebar esté por encima de todo */
+@media (max-width: 1023px) {
+  .fixed.left-0.top-0.h-screen {
+    z-index: 9999 !important; /* Muy alto en móvil */
+  }
+  
+  .lg\:hidden.fixed.inset-0.bg-black.bg-opacity-50 {
+    z-index: 9998 !important; /* Un poco menos que el sidebar */
+  }
+}

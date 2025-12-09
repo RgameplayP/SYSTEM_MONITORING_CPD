@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: postgres_db
+    environment:
+      POSTGRES_DB: sistema_db
+      POSTGRES_USER: aldrin
+      POSTGRES_PASSWORD: aldrin
+    ports:
+      - "5432:5432"  # 🔥 Expuesto para debugging, podrías quitarlo en producción
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aldrin -d sistema_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - app-network
+
+  fastapi_app:
+    build: .
+    container_name: fastapi_app
+    ports:
+      - "8000:8000"  # 🔥 IMPORTANTE: Expuesto para el frontend y otros clientes
+    environment:
+      DATABASE_URL: postgresql+psycopg2://aldrin:aldrin@postgres_db:5432/sistema_db
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: always
+    networks:
+      - app-network
+
+volumes:
+  postgres_data:
+
+networks:
+  app-network:
+    driver: bridge

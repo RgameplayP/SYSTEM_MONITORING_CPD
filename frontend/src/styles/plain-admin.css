@@ -1,0 +1,422 @@
+/* src/styles/plain-admin.css */
+
+/* Importar los estilos de PlainAdmin */
+@import url('./plain-admin-assets/css/bootstrap.min.css');
+@import url('./plain-admin-assets/css/lineicons.css');
+@import url('./plain-admin-assets/css/main.css');
+@import url('./plain-admin-assets/css/materialdesignicons.min.css');
+
+/* Importar fuentes de PlainAdmin */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
+
+/* Variables CSS compatibles con PlainAdmin */
+:root {
+  --primary: #4361ee;
+  --secondary: #6c757d;
+  --success: #198754;
+  --info: #0dcaf0;
+  --warning: #ffc107;
+  --danger: #dc3545;
+  --light: #f8f9fa;
+  --dark: #212529;
+  --sidebar-bg: #1e1e2d;
+  --sidebar-text: #9899ac;
+  --sidebar-active: #4361ee;
+  --card-bg: #ffffff;
+  --card-border: #eef0f3;
+}
+
+/* Aplicar estilos solo al dashboard */
+.dashboard-plain-admin {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #f5f6fa;
+  min-height: 100vh;
+}
+
+/* Reset para asegurar que PlainAdmin no afecte otras páginas */
+.dashboard-plain-admin * {
+  box-sizing: border-box;
+}
+
+/* Sidebar estilo PlainAdmin */
+.plain-sidebar {
+  background: var(--sidebar-bg);
+  min-height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 260px;
+  z-index: 1000;
+  transition: all 0.3s;
+}
+
+.plain-sidebar .sidebar-brand {
+  padding: 20px 25px;
+  border-bottom: 1px solid #2a2a3a;
+}
+
+.plain-sidebar .sidebar-brand a {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.plain-sidebar .sidebar-menu {
+  padding: 15px 0;
+  margin: 0;
+}
+
+.plain-sidebar .sidebar-menu li {
+  list-style: none;
+  margin: 5px 0;
+}
+
+.plain-sidebar .sidebar-menu li a {
+  color: var(--sidebar-text);
+  text-decoration: none;
+  padding: 12px 25px;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+
+.plain-sidebar .sidebar-menu li a:hover,
+.plain-sidebar .sidebar-menu li a.active {
+  color: #fff;
+  background: var(--sidebar-active);
+}
+
+.plain-sidebar .sidebar-menu li a i {
+  margin-right: 10px;
+  font-size: 18px;
+}
+
+/* Navbar superior estilo PlainAdmin */
+.plain-navbar {
+  background: #fff;
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.1);
+  margin-left: 260px;
+  padding: 0 25px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 260px;
+  z-index: 999;
+}
+
+.plain-navbar .navbar-content {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.plain-navbar .search-box {
+  position: relative;
+  max-width: 400px;
+  width: 100%;
+}
+
+.plain-navbar .search-box input {
+  background: #f5f6fa;
+  border: none;
+  padding: 10px 15px 10px 40px;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 14px;
+}
+
+.plain-navbar .search-box i {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+}
+
+.plain-navbar .navbar-items {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Main content area */
+.plain-main-content {
+  margin-left: 260px;
+  margin-top: 70px;
+  padding: 30px;
+  min-height: calc(100vh - 70px);
+  background-color: #f5f6fa;
+}
+
+/* Cards estilo PlainAdmin */
+.plain-card {
+  background: var(--card-bg);
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  margin-bottom: 25px;
+  overflow: hidden;
+}
+
+.plain-card .card-header {
+  background: transparent;
+  border-bottom: 1px solid var(--card-border);
+  padding: 20px 25px;
+}
+
+.plain-card .card-body {
+  padding: 25px;
+}
+
+.plain-card .card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 0;
+}
+
+/* Botones PlainAdmin */
+.btn-plain-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-plain-primary:hover {
+  background: #3a56d4;
+  border-color: #3a56d4;
+  color: #fff;
+}
+
+/* Grid system mejorado */
+.plain-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+/* Estilos para los badges */
+.badge {
+  display: inline-block;
+  padding: 0.35em 0.65em;
+  font-size: 0.75em;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  border-radius: 0.375rem;
+}
+
+.badge-success {
+  color: #fff;
+  background-color: var(--success);
+}
+
+.badge-warning {
+  color: #000;
+  background-color: var(--warning);
+}
+
+.badge-danger {
+  color: #fff;
+  background-color: var(--danger);
+}
+
+/* Estilos para el dropdown */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1000;
+  display: none;
+  min-width: 10rem;
+  padding: 0.5rem 0;
+  margin: 0.125rem 0 0;
+  font-size: 0.875rem;
+  color: #6c757d;
+  text-align: left;
+  list-style: none;
+  background-color: #fff;
+  background-clip: padding-box;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 0.375rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-menu.show {
+  display: block;
+}
+
+.dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  clear: both;
+  font-weight: 400;
+  color: #6c757d;
+  text-align: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  background-color: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  color: #1e2125;
+  background-color: #f8f9fa;
+}
+
+/* Avatar styles */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-sm {
+  width: 32px;
+  height: 32px;
+}
+
+.rounded-circle {
+  border-radius: 50% !important;
+}
+
+/* Text utilities */
+.text-muted {
+  color: #6c757d !important;
+}
+
+.text-primary {
+  color: var(--primary) !important;
+}
+
+.text-warning {
+  color: var(--warning) !important;
+}
+
+.text-danger {
+  color: var(--danger) !important;
+}
+
+.fw-semibold {
+  font-weight: 600 !important;
+}
+
+.fw-bold {
+  font-weight: 700 !important;
+}
+
+/* Background utilities */
+.bg-light {
+  background-color: var(--light) !important;
+}
+
+.bg-success {
+  background-color: var(--success) !important;
+}
+
+.bg-warning {
+  background-color: var(--warning) !important;
+}
+
+/* Spacing utilities */
+.mb-0 { margin-bottom: 0 !important; }
+.mb-1 { margin-bottom: 0.25rem !important; }
+.mb-2 { margin-bottom: 0.5rem !important; }
+.mb-3 { margin-bottom: 1rem !important; }
+.mb-4 { margin-bottom: 1.5rem !important; }
+.mt-3 { margin-top: 1rem !important; }
+.me-2 { margin-right: 0.5rem !important; }
+.me-3 { margin-right: 1rem !important; }
+.ms-2 { margin-left: 0.5rem !important; }
+.p-3 { padding: 1rem !important; }
+
+/* Display utilities */
+.d-flex { display: flex !important; }
+.d-none { display: none !important; }
+.d-md-inline { display: inline !important; }
+.d-md-none { display: none !important; }
+
+/* Flex utilities */
+.align-items-center { align-items: center !important; }
+.justify-content-between { justify-content: space-between !important; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .plain-sidebar {
+    transform: translateX(-100%);
+  }
+  
+  .plain-sidebar.active {
+    transform: translateX(0);
+  }
+  
+  .plain-navbar {
+    margin-left: 0;
+    left: 0;
+  }
+  
+  .plain-main-content {
+    margin-left: 0;
+  }
+  
+  .plain-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .d-md-none {
+    display: block !important;
+  }
+  
+  .d-md-inline {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .d-md-none {
+    display: none !important;
+  }
+  
+  .d-md-inline {
+    display: inline !important;
+  }
+}
+
+/* Asegurar compatibilidad con las gráficas */
+.chart-card {
+  background: transparent;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Override para que no afecte otras páginas */
+body:not(.dashboard-plain-admin) {
+  /* Los estilos de PlainAdmin no se aplicarán a otras páginas */
+}
